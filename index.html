@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#060f25">
+  <meta name="referrer" content="no-referrer">
+  <title>送你一场烟花</title>
+  <meta name="description" content="点一下夜空，放一朵烟花。把这一刻的好心情，送给想一起看烟花的人。">
+  <meta property="og:title" content="送你一场烟花">
+  <meta property="og:description" content="点开夜空，亲手放一朵烟花。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://aqi-maker.github.io/firework/cover.jpg">
+  <meta property="og:image:alt" content="古镇湖畔上空的金色与彩色烟花">
+  <link rel="icon" type="image/svg+xml" href="spark.svg">
+  <link rel="preload" as="image" href="lake.jpg">
+  <link rel="stylesheet" href="style.css">
+  <script src="fireworks.js" defer></script>
+  <script src="greeting.js" defer></script>
+</head>
+<body>
+  <main id="scene" aria-label="湖畔烟花">
+    <div class="landscape" aria-hidden="true"></div>
+    <canvas id="sky" tabindex="0" role="button" aria-label="点按夜空放烟花，也可以按空格键或回车键"></canvas>
+    <header>
+      <h1><img src="title.png" alt="送你一场烟花"><span class="seal" aria-hidden="true">如愿</span></h1>
+      <div class="tools">
+        <button class="circle" id="sound" aria-label="开启音效" aria-pressed="false" title="开启音效">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4Z"/><path class="off" d="m17 10 4 4m0-4-4 4"/><path class="on" d="M16.5 9a4.5 4.5 0 0 1 0 6M19.5 6a8.5 8.5 0 0 1 0 12"/></svg>
+        </button>
+        <button class="circle" id="autoplay" aria-label="暂停自动燃放" aria-pressed="true" title="暂停自动燃放">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="on" d="M9 6v12m6-12v12" stroke-width="2.8"/><path class="off" d="M8 5.5 18.5 12 8 18.5Z" fill="currentColor"/></svg>
+        </button>
+        <button id="write" class="write">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M4.5 16.7l.9-4L15.9 2.4a1.7 1.7 0 0 1 2.4 0l2 2a1.7 1.7 0 0 1 0 2.4L9.8 16zM14 4.5l4.2 4.2"/></svg>
+          写祝福
+        </button>
+      </div>
+    </header>
+    <div class="dedication" id="dedication" hidden><p></p></div>
+    <footer>
+      <div class="tip" aria-hidden="true"><i></i><span>轻点夜空，放一朵烟花</span><i></i></div>
+      <div role="group" aria-label="选择烟花样式" id="choices">
+        <button data-kind="gold" aria-pressed="true"><span class="orb"><canvas width="180" height="180"></canvas></span>金柳</button>
+        <button data-kind="heart" aria-pressed="false"><span class="orb"><canvas width="180" height="180"></canvas></span>心愿</button>
+        <button data-kind="saturn" aria-pressed="false"><span class="orb"><canvas width="180" height="180"></canvas></span>星环</button>
+        <button data-kind="peony" aria-pressed="false"><span class="orb"><canvas width="180" height="180"></canvas></span>繁花</button>
+      </div>
+    </footer>
+  </main>
+  <div id="scrim" hidden>
+    <section role="dialog" aria-modal="true" aria-labelledby="heading" id="sheet">
+      <button type="button" class="close" id="close" aria-label="关闭"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+      <h2 id="heading">写一句祝福</h2>
+      <p class="description" id="explain">朋友点开链接，就能在烟花下看到这句话。</p>
+      <label class="entry"><input id="words" type="text" placeholder="愿你所愿，皆有回响" autocomplete="off" aria-label="祝福语，最多24个字" aria-describedby="explain" enterkeyhint="done"><small id="length">0 / 24</small></label>
+      <div class="presets" aria-label="祝福语示例">
+        <button>新年快乐，岁岁平安</button>
+        <button>许个愿吧</button>
+        <button>想和你一起看烟花</button>
+      </div>
+      <div class="send-bar">
+        <button type="button" id="preview">预览</button>
+        <button type="button" id="copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 5V4a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h.5"/></svg>复制链接</button>
+      </div>
+      <div id="fallback" hidden>
+        <label for="url">长按下方链接复制，再粘贴到微信。</label>
+        <input id="url" type="text" readonly aria-label="烟花链接">
+      </div>
+      <p class="privacy">祝福会随链接一起分享，请勿填写隐私信息。</p>
+    </section>
+  </div>
+  <div id="status" role="status" aria-live="polite"></div>
+  <noscript>请在启用了 JavaScript 的浏览器中打开这场烟花。</noscript>
+</body>
+</html>
